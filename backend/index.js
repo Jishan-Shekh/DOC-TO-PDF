@@ -7,6 +7,16 @@ const fs = require("fs");
 const app = express();
 const port = 3000;
 
+// Allow CORS for development and proxy support
+app.use((req, res, next) => {
+  res.header("Access-Control-Allow-Origin", "*");
+  res.header("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept");
+  if (req.method === "OPTIONS") {
+    return res.sendStatus(200);
+  }
+  next();
+});
+
 // Create folders if not exist
 if (!fs.existsSync("uploads")) {
   fs.mkdirSync("uploads");
